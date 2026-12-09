@@ -1,3 +1,8 @@
 <Solution>
+  <Project Path="Entities/Entities.csproj" Id="610fed79-5dbb-449e-9b88-913f70974b77" />
   <Project Path="PresenceApp/PresenceApp.csproj" />
+  <Project Path="PresenceBL/PresenceBL.csproj" Id="b5c9fe28-eedd-48c9-b2d7-b6c8ea5ee839" />
+  <Project Path="PresenceDAL/PresenceDAL.csproj" Id="514606fe-074f-4579-b8dc-81fb82c769aa" />
+  <Project Path="PresenceUI/PresenceUI.csproj" Id="e2030769-d3a5-4076-9d01-13cc9f347783" />
+  <Project Path="WEB_API/WEB_API.csproj" Id="5a32d958-a64e-4892-b301-c2479ad9805b" />
 </Solution>
