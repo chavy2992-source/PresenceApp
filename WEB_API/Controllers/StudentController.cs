@@ -1,8 +1,6 @@
 ﻿using Entities;
 using Microsoft.AspNetCore.Mvc;
-
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+using PresenceBL;
 
 namespace WEB_API.Controllers
 {
@@ -10,36 +8,63 @@ namespace WEB_API.Controllers
     [ApiController]
     public class StudentController : ControllerBase
     {
-        // GET: api/<StudentController>
-        [HttpGet]
-        [HttpGet]
-        public List<Student> Get()
+        private readonly StudentBL _studentBl;
+
+        public StudentController()
         {
-            return new List<Student>();
+            _studentBl = new StudentBL();
         }
-        // GET api/<StudentController>/5
+
+        // 1. GET: api/Student (שליפת כל התלמידות)
+        [HttpGet]
+        public ActionResult<List<Student>> Get()
+        {
+            return Ok(_studentBl.GetAllStudents());
+        }
+
+        // 2. GET: api/Student/5 (שליפת תלמידה לפי ID)
         [HttpGet("{id}")]
-        public string Get(int id)
+        public ActionResult<Student> GetById(int id)
         {
-            return "value";
+            var student = _studentBl.GetStudentById(id);
+            if (student == null)
+                return NotFound("לא נמצאה תלמידה עם המזהה הזה.");
+
+            return Ok(student);
         }
 
-        // POST api/<StudentController>
+        // 3. POST: api/Student (הוספת תלמידה חדשה)
         [HttpPost]
-        public void Post([FromBody] string value)
+        public ActionResult CreateNew([FromBody] Student student)
         {
+            if (string.IsNullOrWhiteSpace(student.FullName))
+                return BadRequest("חובה להזין שם מלא.");
+
+            _studentBl.AddStudent(student);
+            return Ok(student);
         }
 
-        // PUT api/<StudentController>/5
+        // 4. PUT: api/Student/5 (עדכון תלמידה קיימת)
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public ActionResult Update(int id, [FromBody] Student student)
         {
+            student.Id = id;
+            bool isUpdated = _studentBl.UpdateStudent(student);
+            if (!isUpdated)
+                return NotFound("לא נמצאה תלמידה לעדכון.");
+
+            return Ok("התלמידה עודכנה בהצלחה.");
         }
 
-        // DELETE api/<StudentController>/5
+        // 5. DELETE: api/Student/5 (מחיקת תלמידה)
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public ActionResult Delete(int id)
         {
+            bool isDeleted = _studentBl.DeleteStudent(id);
+            if (!isDeleted)
+                return NotFound("לא נמצאה תלמידה למחיקה.");
+
+            return Ok("התלמידה נמחקה בהצלחה.");
         }
     }
 }
