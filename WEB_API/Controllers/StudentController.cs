@@ -1,6 +1,7 @@
 ﻿using Entities;
 using Microsoft.AspNetCore.Mvc;
-using PresenceBL;
+using BL_API;
+
 
 namespace WEB_API.Controllers
 {
@@ -8,11 +9,11 @@ namespace WEB_API.Controllers
     [ApiController]
     public class StudentController : ControllerBase
     {
-        private readonly StudentBL _studentBl;
+        private readonly IStudent_BL _studentBl;
 
-        public StudentController()
+        public StudentController(IStudent_BL studentBl)
         {
-            _studentBl = new StudentBL();
+            _studentBl = studentBl;
         }
 
         // 1. GET: api/Student (שליפת כל התלמידות)

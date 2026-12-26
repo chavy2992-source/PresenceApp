@@ -11,8 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BL_API\BL_API.csproj" />
+    <ProjectReference Include="..\DAL_API\DAL_API.csproj" />
     <ProjectReference Include="..\Entities\Entities.csproj" />
     <ProjectReference Include="..\PresenceBL\PresenceBL.csproj" />
+    <ProjectReference Include="..\PresenceDAL\PresenceDAL.csproj" />
   </ItemGroup>
 
 </Project>

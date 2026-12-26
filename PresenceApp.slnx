@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="BL_API/BL_API.csproj" Id="1c296fad-a1f9-4526-9c0f-0d8cbca0e9f1" />
+  <Project Path="DAL_API/DAL_API.csproj" Id="e0bedde4-4e8f-4f96-872d-9f0fa966aa77" />
   <Project Path="Entities/Entities.csproj" Id="610fed79-5dbb-449e-9b88-913f70974b77" />
   <Project Path="PresenceApp/PresenceApp.csproj" />
   <Project Path="PresenceBL/PresenceBL.csproj" Id="b5c9fe28-eedd-48c9-b2d7-b6c8ea5ee839" />

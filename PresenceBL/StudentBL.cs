@@ -1,16 +1,22 @@
-﻿using Entities;
-using PresenceDAL;
+﻿using BL_API;
+using DAL_API;
+using Entities;
+
 
 namespace PresenceBL
 {
-    public class StudentBL
-    {
-        private readonly StudentDAL _studentDal;
 
-        public StudentBL()
+    public class StudentBL : IStudent_BL
+    {
+
+        private readonly IStudent_DAL _studentDal;
+
+        public StudentBL(IStudent_DAL studentDal)
         {
-            _studentDal = new StudentDAL();
+            _studentDal = studentDal;
         }
+
+        // כאן ממשיכות שאר הפונקציות שלך (GetAllStudents וכו') כרגיל...
 
         public List<Student> GetAllStudents()
         {

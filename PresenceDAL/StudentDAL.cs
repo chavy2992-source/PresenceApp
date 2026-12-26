@@ -1,10 +1,11 @@
 ﻿using Entities;
+using DAL_API;
 using Microsoft.EntityFrameworkCore;
 using PresenceApp; // אם TrackingContext עדיין תחת namespace PresenceApp
 
 namespace PresenceDAL
 {
-    public class StudentDAL
+    public class StudentDAL:IStudent_DAL
     {
         // שליפת כל התלמידים
         public List<Student> GetAllStudents()

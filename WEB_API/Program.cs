@@ -1,4 +1,9 @@
 
+using BL_API;
+using DAL_API;
+using PresenceBL;
+using PresenceDAL;
+
 namespace WEB_API
 {
     public class Program
@@ -13,7 +18,8 @@ namespace WEB_API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
-
+            builder.Services.AddScoped<IStudent_DAL, StudentDAL>();
+            builder.Services.AddScoped<IStudent_BL, StudentBL>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
